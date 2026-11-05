@@ -1,0 +1,1 @@
+$middleware->alias(['rol' => \App\Http\Middleware\RolMiddleware::class]);
