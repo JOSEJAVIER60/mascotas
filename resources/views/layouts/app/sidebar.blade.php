@@ -11,24 +11,44 @@
             </flux:sidebar.header>
 
             <flux:sidebar.nav>
-                <flux:sidebar.group :heading="__('Platform')" class="grid">
-                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                        {{ __('Dashboard') }}
-                    </flux:sidebar.item>
-                </flux:sidebar.group>
+                @if (auth()->user()->rol === 'admin')
+                    <flux:sidebar.group heading="Administración" class="grid">
+                        <flux:sidebar.item icon="clipboard-document-list" :href="route('admin.solicitudes')" :current="request()->routeIs('admin.solicitudes')" wire:navigate>
+                            Solicitudes
+                        </flux:sidebar.item>
+
+                        <flux:sidebar.item icon="calendar-days" :href="route('admin.visita')" :current="request()->routeIs('admin.visita')" wire:navigate>
+                            Programar Visita
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endif
+
+                @if (auth()->user()->rol === 'adoptante')
+                    <flux:sidebar.group heading="Adoptante" class="grid">
+                        <flux:sidebar.item icon="heart" :href="route('adoptante.catalogo')" :current="request()->routeIs('adoptante.catalogo')" wire:navigate>
+                            Catálogo de Mascotas
+                        </flux:sidebar.item>
+
+                        <flux:sidebar.item icon="document-plus" :href="route('adoptante.solicitud')" :current="request()->routeIs('adoptante.solicitud')" wire:navigate>
+                            Nueva Solicitud
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endif
+
+                @if (auth()->user()->rol === 'refugio')
+                    <flux:sidebar.group heading="Refugio" class="grid">
+                        <flux:sidebar.item icon="home-modern" :href="route('refugio.mascotas')" :current="request()->routeIs('refugio.mascotas')" wire:navigate>
+                            Mis Mascotas
+                        </flux:sidebar.item>
+
+                        <flux:sidebar.item icon="plus-circle" :href="route('refugio.registrar')" :current="request()->routeIs('refugio.registrar')" wire:navigate>
+                            Registrar Mascota
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endif
             </flux:sidebar.nav>
 
             <flux:spacer />
-
-            <flux:sidebar.nav>
-                <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
-                    {{ __('Repository') }}
-                </flux:sidebar.item>
-
-                <flux:sidebar.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                    {{ __('Documentation') }}
-                </flux:sidebar.item>
-            </flux:sidebar.nav>
 
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
         </flux:sidebar>
