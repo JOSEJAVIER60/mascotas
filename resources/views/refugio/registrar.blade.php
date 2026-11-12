@@ -4,7 +4,7 @@
             Registrar mascota
         </h2>
 
-        <form method="POST" action="#" class="space-y-4 rounded-lg border border-zinc-300 bg-white p-6 shadow-sm">
+        <form method="POST" action="{{ route('refugio.guardar') }}" class="space-y-4 rounded-lg border border-zinc-300 bg-white p-6 shadow-sm">
             @csrf
 
             <x-campo name="nombre" label="Nombre" />

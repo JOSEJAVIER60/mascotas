@@ -4,7 +4,7 @@
             Programar visita o entrevista
         </h2>
 
-        <form method="POST" action="#" class="space-y-4 rounded-lg border border-zinc-300 bg-white p-6 shadow-sm">
+        <form method="POST" action="{{ route('admin.guardarVisita') }}" class="space-y-4 rounded-lg border border-zinc-300 bg-white p-6 shadow-sm">
             @csrf
 
             <x-campo name="fecha" label="Fecha" type="date" />
