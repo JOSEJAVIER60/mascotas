@@ -3,7 +3,11 @@
         <h2 class="font-semibold text-xl text-zinc-900">
             Mis mascotas
         </h2>
-
+        @if (session('success'))
+          <div class="rounded-lg border border-green-300 bg-green-50 p-4 text-sm font-medium text-green-800">
+          {{ session('success') }}
+           </div>
+        @endif
         <x-tabla :columnas="['N.º', 'Nombre', 'Especie', 'Estado']" :filas="$filas" />
     </div>
 </x-layouts::app>

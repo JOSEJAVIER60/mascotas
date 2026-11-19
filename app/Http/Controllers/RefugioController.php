@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class RefugioController extends Controller
 {
+    /** Lista las mascotas registradas por el refugio autenticado. */
     public function mascotas()
     {
         $filas = Mascota::where('user_id', Auth::id())
@@ -18,11 +19,13 @@ class RefugioController extends Controller
         return view('refugio.mascotas', compact('filas'));
     }
 
+    /** Muestra el formulario para registrar una nueva mascota. */
     public function registrar()
     {
         return view('refugio.registrar');
     }
 
+    /** Valida y guarda una nueva mascota en la base de datos. */
     public function guardar(Request $request)
     {
         $datos = $request->validate([
@@ -37,6 +40,7 @@ class RefugioController extends Controller
         $datos['user_id'] = Auth::id();
         Mascota::create($datos);
 
-        return redirect()->route('refugio.mascotas');
+        return redirect()->route('refugio.mascotas')
+            ->with('success', 'Mascota registrada correctamente.');
     }
 }
