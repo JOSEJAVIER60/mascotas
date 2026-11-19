@@ -6,11 +6,10 @@ use App\Http\Controllers\RefugioController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-// Invitados: redirige directo al inicio de sesión
 Route::redirect('/', '/login');
 Route::redirect('/home', '/login')->name('home');
 
-// Usuarios autenticados: redirección automática según su rol
+
 Route::get('dashboard', function () {
     /** @var \App\Models\User $user */
     $user = Auth::user();
@@ -26,19 +25,10 @@ Route::get('dashboard', function () {
 // Administrador
 Route::middleware(['auth', 'rol:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/solicitudes', [AdminController::class, 'solicitudes'])->name('solicitudes');
+    Route::post('/solicitudes/{solicitud}/aprobar', [AdminController::class, 'aprobar'])->name('aprobar');
+    Route::post('/solicitudes/{solicitud}/rechazar', [AdminController::class, 'rechazar'])->name('rechazar');
     Route::get('/visita', [AdminController::class, 'visita'])->name('visita');
-});
-
-// Adoptante
-Route::middleware(['auth', 'rol:adoptante'])->prefix('adoptante')->name('adoptante.')->group(function () {
-    Route::get('/catalogo', [AdoptanteController::class, 'catalogo'])->name('catalogo');
-    Route::get('/solicitud', [AdoptanteController::class, 'solicitud'])->name('solicitud');
-});
-
-// Refugio
-Route::middleware(['auth', 'rol:refugio'])->prefix('refugio')->name('refugio.')->group(function () {
-    Route::get('/mascotas', [RefugioController::class, 'mascotas'])->name('mascotas');
-    Route::get('/registrar', [RefugioController::class, 'registrar'])->name('registrar');
+    Route::post('/visita', [AdminController::class, 'guardarVisita'])->name('guardarVisita');
 });
 
 Route::middleware(['auth', 'rol:refugio'])->prefix('refugio')->name('refugio.')->group(function () {
@@ -47,11 +37,6 @@ Route::middleware(['auth', 'rol:refugio'])->prefix('refugio')->name('refugio.')-
     Route::post('/registrar', [RefugioController::class, 'guardar'])->name('guardar');
 });
 
-Route::middleware(['auth', 'rol:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/solicitudes', [AdminController::class, 'solicitudes'])->name('solicitudes');
-    Route::get('/visita', [AdminController::class, 'visita'])->name('visita');
-    Route::post('/visita', [AdminController::class, 'guardarVisita'])->name('guardarVisita');
-});
 
 Route::middleware(['auth', 'rol:adoptante'])->prefix('adoptante')->name('adoptante.')->group(function () {
     Route::get('/catalogo', [AdoptanteController::class, 'catalogo'])->name('catalogo');
