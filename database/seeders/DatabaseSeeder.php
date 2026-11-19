@@ -14,9 +14,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
 {
     $usuarios = [
-        ['Administrador', 'admin@petadopt', 'admin'],
-        ['Ana Adoptante', 'adoptante@petadopt', 'adoptante'],
-        ['Refugio Huellitas', 'refugio@petadopt', 'refugio'],
+        ['Administrador', 'admin@petadopt.test', 'admin'],
+        ['Ana Adoptante', 'adoptante@petadopt.test', 'adoptante'],
+        ['Refugio Huellitas', 'refugio@petadopt.test', 'refugio'],
     ];
     foreach ($usuarios as [$nombre, $correo, $rol]) {
         User::create([
