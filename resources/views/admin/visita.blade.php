@@ -18,5 +18,12 @@
                 </flux:button>
             </div>
         </form>
+        
+        <div class="pt-4 space-y-3">
+            <h3 class="font-semibold text-lg text-zinc-900">Visitas y entrevistas programadas</h3>
+            <x-tabla :columnas="['N.º', 'Fecha', 'Hora', 'Tipo', 'Lugar']" :filas="$filas" />
+        </div>
+
+
     </div>
 </x-layouts::app>

@@ -9,14 +9,14 @@ use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
-    /** Lista todas las solicitudes de adopción para revisión del administrador. */
+    
     public function solicitudes()
     {
         $solicitudes = Solicitud::with('user')->latest()->get();
         return view('admin.solicitudes', compact('solicitudes'));
     }
 
-    /** Aprueba una solicitud y marca la mascota correspondiente como Adoptada. */
+    
     public function aprobar(Solicitud $solicitud)
     {
         $solicitud->update(['estado' => 'Aprobada']);
@@ -26,7 +26,7 @@ class AdminController extends Controller
             ->with('success', 'Solicitud aprobada y mascota marcada como adoptada.');
     }
 
-    /** Rechaza una solicitud de adopción. */
+   
     public function rechazar(Solicitud $solicitud)
     {
         $solicitud->update(['estado' => 'Rechazada']);
@@ -35,13 +35,17 @@ class AdminController extends Controller
             ->with('success', 'Solicitud rechazada correctamente.');
     }
 
-    /** Muestra el formulario para programar una visita o entrevista. */
-    public function visita()
+    
+     public function visita()
     {
-        return view('admin.visita');
-    }
+        $filas = Visita::latest()
+            ->get()
+            ->map(fn ($v) => [$v->id, $v->fecha, $v->hora, $v->tipo, $v->lugar])
+            ->toArray();
 
-    /** Guarda la visita o entrevista programada en la base de datos. */
+        return view('admin.visita', compact('filas'));
+    }
+   
     public function guardarVisita(Request $request)
     {
         $datos = $request->validate([
