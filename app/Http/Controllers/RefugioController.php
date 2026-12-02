@@ -8,24 +8,30 @@ use Illuminate\Support\Facades\Auth;
 
 class RefugioController extends Controller
 {
-    /** Lista las mascotas registradas por el refugio autenticado. */
+    
     public function mascotas()
     {
-        $filas = Mascota::where('user_id', Auth::id())
-            ->get()
-            ->map(fn ($m) => [$m->id, $m->nombre, $m->especie, $m->estado])
-            ->toArray();
-
-        return view('refugio.mascotas', compact('filas'));
+        $mascotas = Mascota::where('user_id', Auth::id())->latest()->get();
+        return view('refugio.mascotas', compact('mascotas'));
     }
 
-    /** Muestra el formulario para registrar una nueva mascota. */
+    
+    public function eliminar(Mascota $mascota)
+    {
+        if ($mascota->user_id === Auth::id()) {
+            $mascota->delete();
+        }
+
+        return redirect()->route('refugio.mascotas')
+            ->with('success', 'Mascota eliminada del registro.');
+    }
+
     public function registrar()
     {
         return view('refugio.registrar');
     }
 
-    /** Valida y guarda una nueva mascota en la base de datos. */
+    
     public function guardar(Request $request)
     {
         $datos = $request->validate([
