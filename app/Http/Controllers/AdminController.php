@@ -6,6 +6,7 @@ use App\Models\Mascota;
 use App\Models\Solicitud;
 use App\Models\Visita;
 use Illuminate\Http\Request;
+use App\Models\User;
 
 class AdminController extends Controller
 {
@@ -36,28 +37,31 @@ class AdminController extends Controller
     }
 
     
-     public function visita()
+      public function visita()
     {
-        $filas = Visita::latest()
+        $adoptantes = User::where('rol', 'adoptante')->get();
+        $filas = Visita::with('user')
+            ->latest()
             ->get()
-            ->map(fn ($v) => [$v->id, $v->fecha, $v->hora, $v->tipo, $v->lugar])
+            ->map(fn ($v) => [$v->id, $v->user->name ?? 'Sin asignar', $v->fecha, $v->hora, $v->tipo, $v->lugar])
             ->toArray();
 
-        return view('admin.visita', compact('filas'));
+        return view('admin.visita', compact('adoptantes', 'filas'));
     }
    
-    public function guardarVisita(Request $request)
+     public function guardarVisita(Request $request)
     {
         $datos = $request->validate([
-            'fecha' => 'required|date',
-            'hora'  => 'required',
-            'tipo'  => 'required|string',
-            'lugar' => 'required|string|max:150',
+            'user_id' => 'required|exists:users,id',
+            'fecha'   => 'required|date',
+            'hora'    => 'required',
+            'tipo'    => 'required|string',
+            'lugar'   => 'required|string|max:150',
         ]);
 
         Visita::create($datos);
 
-        return redirect()->route('admin.solicitudes')
-            ->with('success', 'Visita o entrevista programada correctamente.');
+        return redirect()->route('admin.visita')
+            ->with('success', 'Visita o entrevista programada y notificada al adoptante.');
     }
 }

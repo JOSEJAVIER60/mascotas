@@ -6,19 +6,19 @@ use App\Models\Mascota;
 use App\Models\Solicitud;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\visita;
 
 class AdoptanteController extends Controller
 {
     /** Muestra el catálogo de mascotas disponibles para adopción. */
     public function catalogo()
-     {
-        $filas = Solicitud::where('user_id', Auth::id())
-            ->latest()
+    {
+        $filas = Mascota::where('estado', 'Disponible')
             ->get()
-            ->map(fn ($s) => [$s->id, $s->mascota, $s->vivienda, $s->estado])
+            ->map(fn ($m) => [$m->nombre, $m->especie, $m->raza, $m->edad . ' meses'])
             ->toArray();
 
-        return view('adoptante.mis-solicitudes', compact('filas'));
+        return view('adoptante.catalogo', compact('filas'));
     }
 
     /** Muestra el formulario de solicitud con las mascotas disponibles. */
@@ -43,4 +43,23 @@ class AdoptanteController extends Controller
         return redirect()->route('adoptante.catalogo')
             ->with('success', 'Solicitud de adopción enviada con éxito.');
     }
+
+        /** Lista las solicitudes y visitas programadas para el adoptante autenticado. */
+    public function misSolicitudes()
+    {
+        $filas = Solicitud::where('user_id', Auth::id())
+            ->latest()
+            ->get()
+            ->map(fn ($s) => [$s->id, $s->mascota, $s->vivienda, $s->estado])
+            ->toArray();
+
+        $visitas = Visita::where('user_id', Auth::id())
+            ->latest()
+            ->get()
+            ->map(fn ($v) => [$v->id, $v->fecha, $v->hora, $v->tipo, $v->lugar])
+            ->toArray();
+
+        return view('adoptante.mis-solicitudes', compact('filas', 'visitas'));
+    }
+
 }
