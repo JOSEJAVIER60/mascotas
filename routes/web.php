@@ -22,7 +22,7 @@ Route::get('dashboard', function () {
     };
 })->middleware('auth')->name('dashboard');
 
-// Administrador
+
 Route::middleware(['auth', 'rol:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/solicitudes', [AdminController::class, 'solicitudes'])->name('solicitudes');
     Route::post('/solicitudes/{solicitud}/aprobar', [AdminController::class, 'aprobar'])->name('aprobar');
@@ -31,18 +31,22 @@ Route::middleware(['auth', 'rol:admin'])->prefix('admin')->name('admin.')->group
     Route::post('/visita', [AdminController::class, 'guardarVisita'])->name('guardarVisita');
 });
 
-Route::middleware(['auth', 'rol:refugio'])->prefix('refugio')->name('refugio.')->group(function () {
-    Route::get('/mascotas', [RefugioController::class, 'mascotas'])->name('mascotas');
-    Route::get('/registrar', [RefugioController::class, 'registrar'])->name('registrar');
-    Route::post('/registrar', [RefugioController::class, 'guardar'])->name('guardar');
-});
-
 
 Route::middleware(['auth', 'rol:adoptante'])->prefix('adoptante')->name('adoptante.')->group(function () {
     Route::get('/catalogo', [AdoptanteController::class, 'catalogo'])->name('catalogo');
     Route::get('/solicitud', [AdoptanteController::class, 'solicitud'])->name('solicitud');
     Route::post('/solicitud', [AdoptanteController::class, 'guardarSolicitud'])->name('guardarSolicitud');
+    Route::get('/mis-solicitudes', [AdoptanteController::class, 'misSolicitudes'])->name('misSolicitudes');
 });
+
+
+Route::middleware(['auth', 'rol:refugio'])->prefix('refugio')->name('refugio.')->group(function () {
+    Route::get('/mascotas', [RefugioController::class, 'mascotas'])->name('mascotas');
+    Route::get('/registrar', [RefugioController::class, 'registrar'])->name('registrar');
+    Route::post('/registrar', [RefugioController::class, 'guardar'])->name('guardar');
+    Route::post('/mascotas/{mascota}/eliminar', [RefugioController::class, 'eliminar'])->name('eliminar');
+});
+
 
 
 require __DIR__.'/settings.php';

@@ -32,6 +32,11 @@
                         <flux:sidebar.item icon="document-plus" :href="route('adoptante.solicitud')" :current="request()->routeIs('adoptante.solicitud')" wire:navigate>
                             Nueva Solicitud
                         </flux:sidebar.item>
+                        
+                        <flux:sidebar.item icon="clipboard-document-check" :href="route('adoptante.misSolicitudes')" :current="request()->routeIs('adoptante.misSolicitudes')" wire:navigate>
+                            Mis Solicitudes
+                        </flux:sidebar.item>
+
                     </flux:sidebar.group>
                 @endif
 

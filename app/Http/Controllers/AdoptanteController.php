@@ -11,13 +11,14 @@ class AdoptanteController extends Controller
 {
     /** Muestra el catálogo de mascotas disponibles para adopción. */
     public function catalogo()
-    {
-        $filas = Mascota::where('estado', 'Disponible')
+     {
+        $filas = Solicitud::where('user_id', Auth::id())
+            ->latest()
             ->get()
-            ->map(fn ($m) => [$m->nombre, $m->especie, $m->raza, $m->edad . ' meses'])
+            ->map(fn ($s) => [$s->id, $s->mascota, $s->vivienda, $s->estado])
             ->toArray();
 
-        return view('adoptante.catalogo', compact('filas'));
+        return view('adoptante.mis-solicitudes', compact('filas'));
     }
 
     /** Muestra el formulario de solicitud con las mascotas disponibles. */
