@@ -53,8 +53,14 @@
                                 <h3 class="text-lg font-bold text-zinc-900">{{ $m->nombre }}</h3>
                                 <span class="rounded-full bg-zinc-800 px-2.5 py-0.5 text-xs font-medium text-white">{{ $m->especie }}</span>
                             </div>
-                            <p class="text-xs text-zinc-600"><strong>Raza:</strong> {{ $m->raza }} · <strong>Edad:</strong> {{ $m->edad }} meses</p>
-                            <p class="text-sm text-zinc-700"><strong>Carácter:</strong> {{ $m->caracter }}</p>
+
+                            <div class="flex flex-wrap gap-2 pt-1 text-xs text-zinc-700">
+                                <span class="rounded bg-zinc-100 px-2 py-1 border border-zinc-200"><strong>Sexo:</strong> {{ $m->sexo }}</span>
+                                <span class="rounded bg-zinc-100 px-2 py-1 border border-zinc-200"><strong>Raza:</strong> {{ $m->raza }}</span>
+                                <span class="rounded bg-zinc-100 px-2 py-1 border border-zinc-200"><strong>Edad:</strong> {{ $m->edad }} meses</span>
+                            </div>
+
+                            <p class="text-sm text-zinc-700 pt-1"><strong>Carácter:</strong> {{ $m->caracter }}</p>
                             <p class="text-sm text-zinc-700"><strong>Requisitos:</strong> {{ $m->requisitos }}</p>
                         </div>
                     </div>
