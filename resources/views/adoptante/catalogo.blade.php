@@ -10,8 +10,8 @@
             </div>
         @endif
 
-        <!-- Filtros por especie, raza o edad -->
-        <form method="GET" action="{{ route('adoptante.catalogo') }}" class="grid grid-cols-1 md:grid-cols-4 gap-4 rounded-lg border border-zinc-300 bg-white p-4 shadow-sm">
+        <!-- Filtros ordenados en 4 columnas -->
+        <form method="GET" action="{{ route('adoptante.catalogo') }}" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem;" class="rounded-lg border border-zinc-300 bg-white p-4 shadow-sm">
             <div>
                 <label class="block text-xs font-medium text-zinc-700">Especie</label>
                 <select name="especie" class="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900">
@@ -23,7 +23,7 @@
             </div>
             <div>
                 <label class="block text-xs font-medium text-zinc-700">Raza</label>
-                <input type="text" name="raza" value="{{ request('raza') }}" placeholder="Ej. Mestizo, Labrador..." class="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900" />
+                <input type="text" name="raza" value="{{ request('raza') }}" placeholder="Ej. Chihuahua..." class="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900" />
             </div>
             <div>
                 <label class="block text-xs font-medium text-zinc-700">Edad máxima (meses)</label>
@@ -35,15 +35,15 @@
             </div>
         </form>
 
-        <!-- Tarjetas de mascotas con foto, carácter y requisitos -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Cuadrícula de tarjetas en 3 columnas -->
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem;">
             @forelse ($mascotas as $m)
-                <div class="overflow-hidden rounded-lg border border-zinc-300 bg-white shadow-sm flex flex-col justify-between">
+                <div class="overflow-hidden rounded-xl border border-zinc-300 bg-white shadow-sm flex flex-col justify-between">
                     <div>
                         @if ($m->foto)
-                            <img src="{{ asset('storage/' . $m->foto) }}" alt="{{ $m->nombre }}" class="h-48 w-full object-cover" />
+                           <img src="{{ asset('storage/' . $m->foto) }}" alt="{{ $m->nombre }}" style="height: 240px; width: 100%; object-fit: cover; object-position: center 20%;" />
                         @else
-                            <div class="flex h-48 w-full items-center justify-center bg-zinc-100 text-sm text-zinc-500">
+                            <div style="height: 210px;" class="flex w-full items-center justify-center bg-zinc-100 text-sm text-zinc-500">
                                 Sin fotografía registrada
                             </div>
                         @endif
@@ -60,13 +60,13 @@
                     </div>
 
                     <div class="border-t border-zinc-200 p-4 bg-zinc-50">
-                        <a href="{{ route('adoptante.solicitud') }}" class="block w-full rounded-lg bg-zinc-900 px-4 py-2 text-center text-sm font-semibold text-white hover:bg-zinc-700">
+                        <a href="{{ route('adoptante.solicitud') }}" style="background-color: #18181b; color: #ffffff;" class="block w-full rounded-lg px-4 py-2 text-center text-sm font-semibold hover:opacity-90">
                             Solicitar adopción
                         </a>
                     </div>
                 </div>
             @empty
-                <div class="col-span-3 rounded-lg border border-zinc-300 bg-white p-8 text-center text-zinc-500">
+                <div style="grid-column: span 3;" class="rounded-lg border border-zinc-300 bg-white p-8 text-center text-zinc-500">
                     No se encontraron mascotas con los filtros seleccionados.
                 </div>
             @endforelse
