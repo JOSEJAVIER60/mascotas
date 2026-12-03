@@ -41,12 +41,18 @@ class RefugioController extends Controller
             'edad'       => 'required|integer|min:0',
             'caracter'   => 'required|string',
             'requisitos' => 'required|string',
+            'foto'       => 'nullable|image|max:2048',
         ]);
+
+        if ($request->hasFile('foto')) {
+            $datos['foto'] = $request->file('foto')->store('mascotas', 'public');
+        }
 
         $datos['user_id'] = Auth::id();
         Mascota::create($datos);
 
         return redirect()->route('refugio.mascotas')
-            ->with('success', 'Mascota registrada correctamente.');
+            ->with('success', 'Mascota registrada correctamente con su fotografía.');
     }
+
 }

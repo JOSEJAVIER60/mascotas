@@ -11,15 +11,26 @@ use App\Models\visita;
 class AdoptanteController extends Controller
 {
     /** Muestra el catálogo de mascotas disponibles para adopción. */
-    public function catalogo()
+        /** Muestra el catálogo de mascotas disponibles con filtros por especie, raza y edad. */
+    public function catalogo(Request $request)
     {
-        $filas = Mascota::where('estado', 'Disponible')
-            ->get()
-            ->map(fn ($m) => [$m->nombre, $m->especie, $m->raza, $m->edad . ' meses'])
-            ->toArray();
+        $query = Mascota::where('estado', 'Disponible');
 
-        return view('adoptante.catalogo', compact('filas'));
+        if ($request->filled('especie')) {
+            $query->where('especie', $request->especie);
+        }
+        if ($request->filled('raza')) {
+            $query->where('raza', 'like', '%' . $request->raza . '%');
+        }
+        if ($request->filled('edad')) {
+            $query->where('edad', '<=', (int) $request->edad);
+        }
+
+        $mascotas = $query->latest()->get();
+
+        return view('adoptante.catalogo', compact('mascotas'));
     }
+
 
     /** Muestra el formulario de solicitud con las mascotas disponibles. */
     public function solicitud()
