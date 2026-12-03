@@ -32,11 +32,13 @@ class RefugioController extends Controller
     }
 
     
+
     public function guardar(Request $request)
     {
         $datos = $request->validate([
             'nombre'     => 'required|string|max:100',
             'especie'    => 'required|string',
+            'sexo'       => 'required|string',
             'raza'       => 'required|string|max:100',
             'edad'       => 'required|integer|min:0',
             'caracter'   => 'required|string',

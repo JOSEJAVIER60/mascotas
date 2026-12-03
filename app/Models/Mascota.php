@@ -6,15 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Mascota extends Model
 {
-    protected $fillable = [
-        'user_id', 
-        'nombre', 
-        'especie', 
-        'raza',
-        'edad', 
-        'caracter', 
-        'requisitos', 
-        'foto', 
-        'estado',
-    ];
+   protected $fillable = [
+    'user_id', 'nombre', 'especie', 'sexo', 'raza', 'edad', 'caracter', 'requisitos', 'foto', 'estado',
+];
+
 }

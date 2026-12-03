@@ -9,6 +9,7 @@
 
             <x-campo name="nombre" label="Nombre" />
             <x-campo name="especie" label="Especie" :options="['Perro', 'Gato', 'Otro']" />
+            <x-campo name="sexo" label="Sexo" :options="['Macho', 'Hembra']" />
             <x-campo name="raza" label="Raza" />
             <x-campo name="edad" label="Edad (meses)" type="number" />
             <x-campo name="caracter" label="Descripción del carácter" type="textarea" />
